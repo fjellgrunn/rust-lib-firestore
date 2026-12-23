@@ -11,10 +11,10 @@ include = ["src/**", "tests/**", "fixtures/**", "docs/**", "AGENTS.md", "LICENSE
 
 
 [dependencies]
-fjell-types = { git = "https://github.com/fjellgrunn/rust-types", rev = "8144ad7eb88e73355369874c2d8804a535d7ad74" }
-fjell-core = { git = "https://github.com/fjellgrunn/rust-core", rev = "933b8392ed0484910da5042ee950748f335bf53f" }
-fjell-validation = { git = "https://github.com/fjellgrunn/rust-validation", rev = "7495033607c19c51827d0789d8ab20b521724bf6" }
-fjell-http-api = { git = "https://github.com/fjellgrunn/rust-http-api", rev = "f319732cf69709b5fe8ffde625d159684af6cd2c" }
+fjell-types = { git = "https://github.com/fjellgrunn/rust-types", rev = "30fabcb2547019050ce87bb88fb2a0e5c5b86843" }
+fjell-core = { git = "https://github.com/fjellgrunn/rust-core", rev = "a602d1ae9855724473ce6608e3fe611f3bc51943" }
+fjell-validation = { git = "https://github.com/fjellgrunn/rust-validation", rev = "3a6840a1b4d2cd8f3fe49d2b20e1df134fb1c66f" }
+fjell-http-api = { git = "https://github.com/fjellgrunn/rust-http-api", rev = "498540b438e82639729866843aef83e8643cbca2" }
 http = "1"
 serde_json = {version = "1", features = ["float_roundtrip"]}
 
