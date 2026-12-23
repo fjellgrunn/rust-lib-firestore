@@ -1,0 +1,23 @@
+[package]
+name = "fjell-lib-firestore"
+description = "Fjell Items in Firestore with create-only documents and guarded writes."
+version = "0.1.0-alpha.1"
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+repository = "https://github.com/fjellgrunn/rust-lib-firestore"
+publish = false
+include = ["src/**", "tests/**", "fixtures/**", "docs/**", "AGENTS.md", "LICENSE", "README.md", "Cargo.toml", "Cargo.lock"]
+
+
+[dependencies]
+fjell-types = { git = "https://github.com/fjellgrunn/rust-types", rev = "8144ad7eb88e73355369874c2d8804a535d7ad74" }
+fjell-core = { git = "https://github.com/fjellgrunn/rust-core", rev = "933b8392ed0484910da5042ee950748f335bf53f" }
+fjell-validation = { git = "https://github.com/fjellgrunn/rust-validation", rev = "7495033607c19c51827d0789d8ab20b521724bf6" }
+fjell-http-api = { git = "https://github.com/fjellgrunn/rust-http-api", rev = "f319732cf69709b5fe8ffde625d159684af6cd2c" }
+http = "1"
+serde_json = {version = "1", features = ["float_roundtrip"]}
+
+
+[dev-dependencies]
+ureq = {version="3", default-features=false}
