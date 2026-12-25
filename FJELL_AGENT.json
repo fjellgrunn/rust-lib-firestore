@@ -1,0 +1,60 @@
+{
+  "format": "fjell.agent/1",
+  "id": "rust-lib-firestore",
+  "title": "Firestore",
+  "role": "lib-firestore",
+  "language": "rust",
+  "distribution": {
+    "name": "fjell-lib-firestore",
+    "channel": "preview",
+    "version": "0.1.0-alpha.1",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A document write needs a clear precondition. Creating an address and replacing an observed document protect against different failures.",
+    "skip": "A local representation test needs no hosted Firestore project.",
+    "boundary": "An emulator can exercise data operations. Production IAM, indexes, composite query costs and service contention still need separate verification."
+  },
+  "integration": {
+    "surface": [
+      "Firestore"
+    ],
+    "approach": "Supply a route and a test transport closure. Inspect the document name and HTTP preconditions on the request. Return a changed update time from the fixture and exercise the conflict path before trying an emulator.",
+    "discovery": "Use Cargo.lock and cargo metadata to locate the selected crate source. Check the Git revision and active features, including transitive features."
+  },
+  "exercise": {
+    "task": "Use an emulator and an empty namespace. Create a root record and a child, then read both. Keep the child's complete key and observed document version.",
+    "accept": "A second client can read the committed values and the child remains associated with its original owner.",
+    "reject": "Race creates with different payloads and then replay an obsolete change. Check that the loser cannot overwrite the winner. State which condition the adapter actually enforces.",
+    "report": "Return the emulator version, precondition used, winner readback and any missing live-service evidence."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/rust-lib-firestore",
+    "revision": "a88a1b828226c6e729f90bbbef45ca0c00f1308a",
+    "referenceVersion": "0.1.0-alpha.1",
+    "path": "tests/contract.rs",
+    "sha256": "644dd580378cf0ffee6917420a7a95807d928d8691594687f94a57fba56dc55c",
+    "url": "https://github.com/fjellgrunn/rust-lib-firestore/blob/a88a1b828226c6e729f90bbbef45ca0c00f1308a/tests/contract.rs",
+    "requirements": "Use Rust 1.89+ and the checked lockfile. Inspect feature flags and ignored cases. Test optional drivers independently. Keep cloud credentials out of the test. Use a disposable emulator and test namespace for any actual write.",
+    "sourceCommands": [
+      "cargo test --locked --test contract"
+    ]
+  },
+  "related": [
+    "rust-lib",
+    "rust-registry",
+    "rust-bridge"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

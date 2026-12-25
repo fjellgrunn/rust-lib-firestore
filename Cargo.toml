@@ -7,7 +7,7 @@ rust-version = "1.89"
 license = "Apache-2.0"
 repository = "https://github.com/fjellgrunn/rust-lib-firestore"
 publish = false
-include = ["src/**", "tests/**", "fixtures/**", "docs/**", "AGENTS.md", "LICENSE", "README.md", "Cargo.toml", "Cargo.lock"]
+include = ["FJELL_AGENT.json", "agent/**", "src/**", "tests/**", "fixtures/**", "docs/**", "AGENTS.md", "LICENSE", "README.md", "Cargo.toml", "Cargo.lock"]
 
 
 [dependencies]
