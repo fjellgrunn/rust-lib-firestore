@@ -1,4 +1,10 @@
+[![Fjell Firestore · Rust. Document storage.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/rust-lib-firestore.jpg)](https://getfjell.com/lib-firestore.html?language=rust)
+
+[Field guide](https://getfjell.com/lib-firestore.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-lib-firestore) · [Connections](https://getfjell.com/architecture.html?language=rust#part-lib-firestore) · [Playbook](https://github.com/fjellgrunn/rust-lib-firestore/blob/a88a1b828226c6e729f90bbbef45ca0c00f1308a/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell lib-firestore for Rust
+
+> Map an Item to a document. Race two creates for the same key and check that the surviving document is complete and belongs to its parent.
 
 **Source preview · Rust 1.89+ · Apache-2.0**
 
