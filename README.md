@@ -1,14 +1,26 @@
-[![Fjell Firestore · Rust. Document storage.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/rust-lib-firestore.jpg)](https://getfjell.com/lib-firestore.html?language=rust)
+# fjell-lib-firestore · Rust
 
-[Field guide](https://getfjell.com/lib-firestore.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-lib-firestore) · [Connections](https://getfjell.com/architecture.html?language=rust#part-lib-firestore) · [Playbook](https://github.com/fjellgrunn/rust-lib-firestore/blob/a88a1b828226c6e729f90bbbef45ca0c00f1308a/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Read and write documents over Firestore REST. A conditional commit uses the document update time to reject a concurrent change.
 
-# Fjell lib-firestore for Rust
+[Source preview 0.1.0-alpha.1](https://github.com/fjellgrunn/rust-lib-firestore/tree/a88a1b828226c6e729f90bbbef45ca0c00f1308a) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-> Map an Item to a document. Race two creates for the same key and check that the surviving document is complete and belongs to its parent.
+## Guard a document update
 
-**Source preview · Rust 1.89+ · Apache-2.0**
+Keep the complete key in the document path. Read the current Item, replace it only if its value still matches the expected snapshot and check the stored key on return. Retryable transaction handlers must avoid external side effects.
 
-Fjell Items in Firestore with create-only documents and guarded writes.
+**Public API** · `Firestore`
+
+## Install in an application
+
+Use Rust 1.89 or later with Git. Add this line under `[dependencies]` in `Cargo.toml`.
+
+```toml
+fjell-lib-firestore = { git = "https://github.com/fjellgrunn/rust-lib-firestore", rev = "a88a1b828226c6e729f90bbbef45ca0c00f1308a" }
+```
+
+[API reference](https://getfjell.com/lib-firestore.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-lib-firestore) · [Dependencies](https://getfjell.com/architecture.html?language=rust#part-lib-firestore)
+
+## Implementation details
 
 A document path combines a dedicated prefix and a validated root-first route.
 Each Item is a separate document with its complete key and a JSON-compatible field map.
@@ -36,12 +48,11 @@ Do not copy a token into logs. An interrupted write requires reconciliation.
 ## Component boundary
 
 - Cargo crate `fjell-lib-firestore` exposes `fjell_lib_firestore`. See the [implementation](src/lib.rs) and [contract tests](tests).
-- Related Fjell dependencies in this language — [types](https://github.com/fjellgrunn/rust-types) · [core](https://github.com/fjellgrunn/rust-core) · [validation](https://github.com/fjellgrunn/rust-validation) · [http-api](https://github.com/fjellgrunn/rust-http-api)
+- Related libraries · [types](https://github.com/fjellgrunn/rust-types) · [core](https://github.com/fjellgrunn/rust-core) · [validation](https://github.com/fjellgrunn/rust-validation) · [http-api](https://github.com/fjellgrunn/rust-http-api)
 - The [component guide](https://getfjell.com/lib-firestore.html) compares roles across languages. The [Rust integration repository](https://github.com/fjellgrunn/rust) assembles the components.
 - Use the checkout with Git available. Source dependencies, when present, use reviewed Git revisions. This preview has no package-registry release.
 
 [Agent instructions](AGENTS.md) · [Playbooks](docs/playbooks.md) · [Implementation status](https://getfjell.com/languages.html#row-lib-firestore)
-
 
 ## Test with an isolated emulator
 
